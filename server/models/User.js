@@ -8,5 +8,6 @@ const userSchema = new mongoose.Schema({
     status: { type: String, default: "active" } // "active" or "blocked"
 });
 
+
 const User = mongoose.model('User', userSchema);
 module.exports = User;
