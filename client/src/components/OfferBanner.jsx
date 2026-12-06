@@ -18,8 +18,8 @@ function OfferBanner() {
                 </h2>
 
                 <p>
-                    Enjoy complimentary shipping on all orders above
-                    <strong> ₹2,500 </strong>
+                    Enjoy complimentary shipping on all orders 
+                   
                     and experience luxury delivered to your doorstep.
                 </p>
 

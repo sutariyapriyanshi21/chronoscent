@@ -12,7 +12,7 @@ function FragranceSearch({
       <div className="container">
         <div className="row g-3 align-items-center">
 
-          {/* ================= SEARCH ================= */}
+          {/* SEARCH */}
           <div className="col-lg-8 col-md-7 col-12">
             <div className="input-group search-box">
               <span className="input-group-text">
@@ -28,7 +28,7 @@ function FragranceSearch({
             </div>
           </div>
 
-          {/* ================= SORT ================= */}
+          {/* SORT */}
           <div className="col-lg-4 col-md-5 col-12">
             <select
               className="form-select sort-select"

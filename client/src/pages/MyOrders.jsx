@@ -357,7 +357,7 @@ function MyOrders() {
     <div className="orders-page">
       <div className="container">
 
-        {/* ================= PAGE HEADER ================= */}
+        {/* PAGE HEADER */}
         <div className="orders-header d-flex flex-wrap align-items-center justify-content-between gap-3">
           <div>
             <h1 className="orders-title">My Orders</h1>
@@ -374,7 +374,7 @@ function MyOrders() {
           </button>
         </div>
 
-        {/* ================= STATS OVERVIEW CARDS ================= */}
+        {/* STATS OVERVIEW CARDS */}
         <div className="orders-stats-grid">
           <div className="order-stat-card">
             <div className="stat-icon-wrapper stat-icon-total">
@@ -417,7 +417,7 @@ function MyOrders() {
           </div>
         </div>
 
-        {/* ================= FILTER & SEARCH BAR ================= */}
+        {/* FILTER & SEARCH BAR */}
         <div className="orders-filter-container">
           <div className="filter-pills">
             <button
@@ -464,7 +464,7 @@ function MyOrders() {
           </div>
         </div>
 
-        {/* ================= ORDERS CONTENT ================= */}
+        {/* ORDERS CONTENT */}
         {loading ? (
           <div className="text-center py-5">
             <div className="spinner-border text-primary" role="status">
@@ -750,7 +750,7 @@ function MyOrders() {
         )}
       </div>
 
-      {/* ================= INVOICE / VIRTUAL RECEIPT MODAL ================= */}
+      {/* INVOICE / VIRTUAL RECEIPT MODAL */}
       {selectedReceiptOrder && (
         <div
           className="modal fade show d-block"
@@ -877,7 +877,7 @@ function MyOrders() {
         </div>
       )}
 
-      {/* ================= REVIEW & RATING MODAL ================= */}
+      {/* REVIEW & RATING MODAL */}
       {reviewModalData && (
         <div
           className="modal fade show d-block"

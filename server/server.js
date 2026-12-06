@@ -126,9 +126,9 @@ mongoose.connect('mongodb://127.0.0.1:27017/chronoscent')
     })
     .catch((error) => console.error('MongoDB connection error:', error));
 
-// ==========================================
+
 // API ROUTES (The "Menu" for our frontend)
-// ==========================================
+
 
 // Route 1: Get all watches
 app.get('/api/watches', async (req, res) => {
@@ -260,9 +260,9 @@ app.delete('/api/fragrances/:id', async (req, res) => {
     }
 });
 
-// ==========================================
+
 // ORDER ROUTES
-// ==========================================
+
 
 // Create a new order (Checkout)
 app.post('/api/orders', async (req, res) => {
@@ -379,9 +379,9 @@ app.delete('/api/orders/:id', async (req, res) => {
     }
 });
 
-// ==========================================
+
 // CONTACT & CONCIERGE MESSAGES
-// ==========================================
+
 
 // Create a new message (From Contact Page)
 app.post('/api/messages', async (req, res) => {
@@ -424,9 +424,9 @@ app.delete('/api/messages/:id', async (req, res) => {
     }
 });
 
-// ==========================================
+
 // BRAND & CATEGORY DYNAMIC CRUD MANAGEMENT
-// ==========================================
+
 
 // Get all brands (with optional filter by ?type=watches|fragrances)
 app.get('/api/brands', async (req, res) => {
@@ -642,9 +642,9 @@ app.put('/api/categories/rename', async (req, res) => {
     }
 });
 
-// ==========================================
+
 // AUTHENTICATION & USER MANAGEMENT
-// ==========================================
+
 
 // Get all users (For Admin Console - Customers Tab)
 app.get('/api/users', async (req, res) => {

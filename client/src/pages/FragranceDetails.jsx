@@ -37,9 +37,7 @@ function FragranceDetails() {
 
   const isInWishlist = fragrance ? wishlistItems.some((item) => item.name === fragrance.name) : false;
 
-  /* ================================
-     LOADING STATE
-  ================================= */
+  /* LOADING STATE */
   if (loading) {
     return (
       <section className="watch-details-page py-5">
@@ -53,9 +51,7 @@ function FragranceDetails() {
     );
   }
 
-  /* ================================
-     PRODUCT NOT FOUND
-  ================================= */
+  /* PRODUCT NOT FOUND */
   if (!fragrance) {
     return (
       <section className="watch-details-page py-5">
@@ -87,7 +83,7 @@ function FragranceDetails() {
 
       <div className="container">
 
-        {/* ================= BACK ================= */}
+        {/* BACK */}
 
         <Link
           to="/Fragrances"
@@ -98,12 +94,12 @@ function FragranceDetails() {
         </Link>
 
 
-        {/* ================= PRODUCT ================= */}
+        {/* PRODUCT */}
 
         <div className="row g-5 mt-3">
 
 
-          {/* ================= IMAGE ================= */}
+          {/* IMAGE */}
 
           <div className="col-12 col-lg-6">
 
@@ -120,7 +116,7 @@ function FragranceDetails() {
           </div>
 
 
-          {/* ================= DETAILS ================= */}
+          {/* DETAILS */}
 
           <div className="col-12 col-lg-6 position-relative z-3 pt-3 pt-lg-0">
 
@@ -163,7 +159,7 @@ function FragranceDetails() {
             </p>
 
 
-            {/* ================= SPECIFICATIONS ================= */}
+            {/* SPECIFICATIONS */}
 
             <div className="watch-specifications">
 
@@ -194,7 +190,7 @@ function FragranceDetails() {
             </div>
 
 
-            {/* ================= ACTIONS ================= */}
+            {/* ACTIONS */}
 
             <div className="d-flex gap-3 mt-4">
 

@@ -42,7 +42,7 @@ function Cart() {
         ) : (
           <div className="row g-5">
             
-            {/* ================= CART ITEMS LIST ================= */}
+            {/* CART ITEMS LIST */}
             <div className="col-lg-8">
               {cartItems.map((item) => (
                 <div key={item.cartId} className="cart-item">
@@ -77,7 +77,7 @@ function Cart() {
               ))}
             </div>
 
-            {/* ================= ORDER SUMMARY ================= */}
+            {/* ORDER SUMMARY */}
             <div className="col-lg-4">
               <div className="cart-summary">
                 <h3 className="summary-title">Order Summary</h3>

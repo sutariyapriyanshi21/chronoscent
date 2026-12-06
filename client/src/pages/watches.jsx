@@ -48,9 +48,7 @@ function Watches() {
     return combined.length > 0 ? combined : ["Rolex", "Omega", "Cartier", "Tissot", "Seiko"];
   }, [watches, dbBrands]);
 
-  /* ================================
-     FILTER STATES
-  ================================= */
+  /* FILTER STATES */
 
   const [selectedBrands, setSelectedBrands] = useState([]);
   const [selectedGenders, setSelectedGenders] = useState([]);
@@ -65,16 +63,12 @@ function Watches() {
     }
   }, [searchParams]);
 
-  /* ================================
-     SEARCH & SORT STATES
-  ================================= */
+  /* SEARCH & SORT STATES */
 
   const [searchTerm, setSearchTerm] = useState("");
   const [sortOption, setSortOption] = useState("");
 
-  /* ================================
-     CLEAR FILTERS
-  ================================= */
+  /* CLEAR FILTERS */
 
   const clearFilters = () => {
     setSelectedBrands([]);
@@ -84,9 +78,7 @@ function Watches() {
     setSortOption("");
   };
 
-  /* ================================
-     FILTER PRODUCTS
-  ================================= */
+  /* FILTER PRODUCTS */
 
   const filteredWatches = useMemo(() => {
     let result = watches.filter((watch) => {
@@ -117,9 +109,7 @@ function Watches() {
       return brandMatch && genderMatch && styleMatch && searchMatch;
     });
 
-    /* ================================
-       SORTING
-    ================================= */
+    /* SORTING */
 
     if (sortOption === "price-low") {
       result.sort((a, b) => a.price - b.price);
@@ -136,7 +126,7 @@ function Watches() {
 
   return (
     <>
-      {/* ================= HEADER ================= */}
+      {/* HEADER */}
       <section className="py-5 text-center bg-light">
         <div className="container">
           <h1 className="display-4 fw-bold" style={{ fontFamily: 'var(--font-heading)' }}>
@@ -148,7 +138,7 @@ function Watches() {
         </div>
       </section>
 
-      {/* ================= SEARCH & SORT ================= */}
+      {/* SEARCH & SORT */}
       <WatchSearch
         searchTerm={searchTerm}
         setSearchTerm={setSearchTerm}
@@ -156,7 +146,7 @@ function Watches() {
         setSortOption={setSortOption}
       />
 
-      {/* ================= WATCH CATALOG ================= */}
+      {/* WATCH CATALOG */}
       <section className="watch-catalog py-5">
         <div className="container">
 
@@ -171,7 +161,7 @@ function Watches() {
             availableBrands={dynamicBrands}
           />
 
-          {/* ================= SIMPLE GRID ================= */}
+          {/* SIMPLE GRID */}
           <div className="row g-4 mt-4">
             {filteredWatches.length > 0 ? (
               filteredWatches.map((watch) => (

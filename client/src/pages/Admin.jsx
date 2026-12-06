@@ -30,7 +30,7 @@ import {
   FiAlertCircle,
   FiUserPlus
 } from "react-icons/fi";
-import { FaStar } from "react-icons/fa";
+import { FaStar, FaRupeeSign } from "react-icons/fa";
 import "../css/Admin.css";
 
 function Admin() {
@@ -216,7 +216,7 @@ function Admin() {
   // Sync active tab with URL query param ?tab=... (e.g. /admin?tab=products)
   useEffect(() => {
     const tabParam = searchParams.get("tab") || location.state?.tab;
-    const validTabs = ["orders", "customers", "messages", "products", "brands", "categories", "reviews", "settings", "security"];
+    const validTabs = ["orders", "customers", "messages", "products", "brands", "categories", "reviews", "settings", "security", "help"];
     if (tabParam && validTabs.includes(tabParam.toLowerCase())) {
       setActiveTab(tabParam.toLowerCase());
     }
@@ -252,9 +252,7 @@ function Admin() {
     }
   };
 
-  // ========================================================
   // 1. ORDER ACTIONS (UPDATE STATUS & DELETE)
-  // ========================================================
   const handleUpdateOrderStatus = async (orderId, newStatus) => {
     try {
       const res = await fetch(`http://127.0.0.1:5000/api/orders/${orderId}/status`, {
@@ -286,9 +284,7 @@ function Admin() {
     }
   };
 
-  // ========================================================
   // 2. USER ACTIONS (BLOCK, ACTIVATE & DELETE)
-  // ========================================================
   const handleToggleUserStatus = async (userId, currentStatus) => {
     const nextStatus = currentStatus === "blocked" ? "active" : "blocked";
     const confirmMsg = nextStatus === "blocked"
@@ -405,9 +401,7 @@ function Admin() {
     }
   };
 
-  // ========================================================
   // 3. PRODUCT CRUD ACTIONS
-  // ========================================================
   const handleInputChange = (e) => {
     const { name, value, type, checked } = e.target;
     setProductForm({
@@ -583,9 +577,7 @@ function Admin() {
     }
   };
 
-  // ========================================================
   // 4. BRAND CRUD ACTIONS
-  // ========================================================
   const openAddBrandModal = () => {
     setBrandForm({
       _id: "",
@@ -670,9 +662,7 @@ function Admin() {
     }
   };
 
-  // ========================================================
   // 5. CATEGORY CRUD ACTIONS
-  // ========================================================
   const openAddCategoryModal = () => {
     setCategoryForm({
       _id: "",
@@ -889,9 +879,7 @@ function Admin() {
     return matchesSearch && matchesStatus;
   });
 
-  // ========================================================
   // LOCK SCREEN IF NOT SIGNED IN AS ADMIN
-  // ========================================================
   if (!isAdmin) {
     return (
       <div className="admin-lock-screen">
@@ -952,9 +940,7 @@ function Admin() {
     );
   }
 
-  // ========================================================
   // MAIN CONSOLE
-  // ========================================================
   return (
     <div className="admin-console-layout">
       {/* Mobile Sidebar Backdrop */}
@@ -1208,7 +1194,7 @@ function Admin() {
                 <div className="admin-metric-header">
                   <span className="admin-metric-title">Revenue (INR)</span>
                   <div className="admin-metric-icon emerald">
-                    <FiDollarSign size={16} />
+                   <FaRupeeSign size={15} />
                   </div>
                 </div>
                 <div className="admin-metric-value">₹{totalRevenue.toLocaleString("en-IN")}</div>
@@ -1219,9 +1205,7 @@ function Admin() {
             </div>
           </div>
 
-          {/* ========================================================
-              VIEW 1: ORDERS (WITH UPDATE STATUS & DELETE)
-             ======================================================== */}
+          {/* VIEW 1: ORDERS (WITH UPDATE STATUS & DELETE) */}
           {activeTab === "orders" && (
             <div className="admin-panel-card">
               <div className="admin-panel-header d-flex flex-wrap justify-content-between align-items-center gap-2">
@@ -1349,9 +1333,7 @@ function Admin() {
             </div>
           )}
 
-          {/* ========================================================
-              VIEW 2: CUSTOMERS (WITH BLOCK / ACTIVE TOGGLE & DELETE)
-             ======================================================== */}
+          {/* VIEW 2: CUSTOMERS (WITH BLOCK / ACTIVE TOGGLE & DELETE) */}
           {activeTab === "customers" && (
             <div className="admin-panel-card">
               <div className="admin-panel-header d-flex flex-wrap justify-content-between align-items-center gap-2">
@@ -1485,9 +1467,7 @@ function Admin() {
             </div>
           )}
 
-          {/* ========================================================
-              VIEW 3: PRODUCTS (CRUD: ADD, EDIT, DELETE, STOCK)
-             ======================================================== */}
+          {/* VIEW 3: PRODUCTS (CRUD: ADD, EDIT, DELETE, STOCK) */}
           {activeTab === "products" && (
             <div>
               <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
@@ -1928,9 +1908,7 @@ function Admin() {
             </div>
           )}
 
-          {/* ========================================================
-              VIEW 4: BRANDS (MANAGE & EDIT BRAND HOUSES)
-             ======================================================== */}
+          {/* VIEW 4: BRANDS (MANAGE & EDIT BRAND HOUSES) */}
           {activeTab === "brands" && (
             <div className="admin-panel-card">
               <div className="admin-panel-header d-flex flex-wrap justify-content-between align-items-center gap-3">
@@ -2025,9 +2003,7 @@ function Admin() {
             </div>
           )}
 
-          {/* ========================================================
-              VIEW 5: CATEGORIES (MANAGE & EDIT CATEGORIES)
-             ======================================================== */}
+          {/* VIEW 5: CATEGORIES (MANAGE & EDIT CATEGORIES) */}
           {activeTab === "categories" && (
             <div className="admin-panel-card">
               <div className="admin-panel-header d-flex flex-wrap justify-content-between align-items-center gap-2">
@@ -2092,9 +2068,7 @@ function Admin() {
             </div>
           )}
 
-          {/* ========================================================
-              VIEW 6: REAL CUSTOMER REVIEWS
-             ======================================================== */}
+          {/* VIEW 6: REAL CUSTOMER REVIEWS */}
           {activeTab === "reviews" && (
             <div className="admin-panel-card">
               <div className="admin-panel-header d-flex justify-content-between align-items-center">
@@ -2205,9 +2179,7 @@ function Admin() {
             </div>
           )}
 
-          {/* ========================================================
-              VIEW: CONTACT MESSAGES / CONCIERGE INQUIRIES
-             ======================================================== */}
+          {/* VIEW: CONTACT MESSAGES / CONCIERGE INQUIRIES */}
           {activeTab === "messages" && (
             <div className="admin-panel-card">
               <div className="admin-panel-header d-flex justify-content-between align-items-center">
@@ -2280,23 +2252,64 @@ function Admin() {
             </div>
           )}
 
-          {/* ========================================================
-              VIEW 7: SETTINGS & SECURITY & HELP
-             ======================================================== */}
-          {(activeTab === "settings" || activeTab === "security" || activeTab === "help") && (
+          {/* VIEW 7: SETTINGS */}
+          {activeTab === "settings" && (
             <div className="admin-panel-card">
               <div className="admin-panel-header">
-                <h6 className="admin-panel-title mb-0">
-                  {activeTab === "settings" && "Console Settings"}
-                  {activeTab === "security" && "Security & Access Control"}
-                  {activeTab === "help" && "Console Documentation & Guide"}
-                </h6>
-                <small className="text-muted">System parameters for ChronoScent Elite</small>
+                <h6 className="admin-panel-title mb-0">Console Settings</h6>
+                <small className="text-muted">Store identity and checkout defaults for ChronoScent Elite</small>
               </div>
               <div className="p-4">
                 <div className="row g-4">
                   <div className="col-md-6">
-                    <div className="p-3 border rounded bg-light">
+                    <div className="p-3 border rounded bg-light h-100">
+                      <h6 className="fw-bold text-ocean mb-2">Boutique Identity</h6>
+                      <p className="small text-muted mb-1">
+                        <strong>Store Name:</strong> ChronoScent Elite
+                      </p>
+                      <p className="small text-muted mb-1">
+                        <strong>Support Email:</strong> hello@chronoscentelite.com
+                      </p>
+                      <p className="small text-muted mb-3">
+                        <strong>Location:</strong> Surat, Gujarat, India
+                      </p>
+                      <Link to="/" className="btn btn-sm btn-outline-primary">
+                        View Live Boutique
+                      </Link>
+                    </div>
+                  </div>
+
+                  <div className="col-md-6">
+                    <div className="p-3 border rounded bg-light h-100">
+                      <h6 className="fw-bold text-ocean mb-2">Currency &amp; Checkout Defaults</h6>
+                      <p className="small text-muted mb-1">
+                        <strong>Display Currency:</strong> INR (₹)
+                      </p>
+                      <p className="small text-muted mb-1">
+                        <strong>Payment Method:</strong> Cash on Delivery (COD)
+                      </p>
+                      <p className="small text-muted mb-1">
+                        <strong>Default Order Status:</strong> <span className="badge bg-warning text-dark">Processing</span>
+                      </p>
+                     
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* VIEW 8: SECURITY */}
+          {activeTab === "security" && (
+            <div className="admin-panel-card">
+              <div className="admin-panel-header">
+                <h6 className="admin-panel-title mb-0">Security &amp; Access Control</h6>
+                <small className="text-muted">Administrator authentication, session status, and database health</small>
+              </div>
+              <div className="p-4">
+                <div className="row g-4">
+                  <div className="col-md-6">
+                    <div className="p-3 border rounded bg-light h-100">
                       <h6 className="fw-bold text-ocean mb-2">Administrator Account</h6>
                       <p className="small text-muted mb-1">
                         <strong>Logged In User:</strong> {currentUser?.name || "Administrator"}
@@ -2304,14 +2317,21 @@ function Admin() {
                       <p className="small text-muted mb-1">
                         <strong>Email Address:</strong> {currentUser?.email || "admin@chronoscent.com"}
                       </p>
-                      <p className="small text-muted mb-1">
+                      <p className="small text-muted mb-3">
                         <strong>Role Level:</strong> <span className="badge bg-primary">Admin</span>
                       </p>
+                      <button
+                        type="button"
+                        className="btn btn-sm btn-outline-danger d-inline-flex align-items-center gap-1"
+                        onClick={handleLogout}
+                      >
+                        <FiLogOut size={13} /> Lock &amp; Sign Out
+                      </button>
                     </div>
                   </div>
 
                   <div className="col-md-6">
-                    <div className="p-3 border rounded bg-light">
+                    <div className="p-3 border rounded bg-light h-100">
                       <h6 className="fw-bold text-ocean mb-2">Connected Database</h6>
                       <p className="small text-muted mb-1">
                         <strong>Database:</strong> <code>chronoscent</code> (Local MongoDB)
@@ -2319,20 +2339,65 @@ function Admin() {
                       <p className="small text-muted mb-1">
                         <strong>Active Port:</strong> <code>5000</code> (Express REST Server)
                       </p>
-                      <p className="small text-muted mb-1">
-                        <strong>Status:</strong> <span className="text-success fw-bold">Online & Synchronized</span>
+                      <p className="small text-muted mb-0">
+                        <strong>Status:</strong> <span className="text-success fw-bold">Online &amp; Synchronized</span>
                       </p>
                     </div>
                   </div>
                 </div>
 
-                <div className="mt-4 p-3 bg-white border rounded">
-                  <h6 className="fw-bold text-ocean mb-1">Administrator Facilities Overview</h6>
+                <div className="mt-4 p-3 bg-white border rounded d-flex flex-wrap align-items-center justify-content-between gap-3">
+                  <div>
+                    <h6 className="fw-bold text-ocean mb-1">Customer Access Protection</h6>
+                    <p className="small text-muted mb-0">
+                      <strong>{users.length}</strong> registered accounts &bull;{" "}
+                      <span className="text-success fw-semibold">
+                        {users.filter((u) => (u.status || "active") === "active").length} Active
+                      </span>{" "}
+                      &bull;{" "}
+                      <span className="text-danger fw-semibold">
+                        {users.filter((u) => u.status === "blocked").length} Blocked
+                      </span>{" "}
+                      (Blocked users are restricted from signing in)
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-outline-primary"
+                    onClick={() => setActiveTab("customers")}
+                  >
+                    Manage Customers
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* VIEW 9: HELP */}
+          {activeTab === "help" && (
+            <div className="admin-panel-card">
+              <div className="admin-panel-header">
+                <h6 className="admin-panel-title mb-0">Console Documentation &amp; Guide</h6>
+                <small className="text-muted">Quick operational reference and troubleshooting for administrators</small>
+              </div>
+              <div className="p-4">
+                <div className="p-3 bg-light border rounded mb-4">
+                  <h6 className="fw-bold text-ocean mb-2">Administrator Facilities Overview</h6>
                   <ul className="small text-muted mb-0 ps-3">
-                    <li><strong>Orders:</strong> Live update order delivery status (Processing, Shipped, Delivered, Cancelled) & order deletion.</li>
-                    <li><strong>Customers:</strong> Immediate block/unblock control and account deletion. Blocked users are restricted from signing in.</li>
-                    <li><strong>Products:</strong> Full Create, Read, Update, Delete (CRUD) with live in-stock toggles.</li>
-                    <li><strong>Brands & Categories:</strong> Bulk rename across collections and direct inventory filtering.</li>
+                    <li className="mb-1"><strong>Orders:</strong> Update order delivery status (Processing, Shipped, Delivered, Cancelled) or remove orders.</li>
+                    <li className="mb-1"><strong>Customers:</strong> Add, edit, block/unblock, or delete user accounts. Blocked users cannot sign in.</li>
+                    <li className="mb-1"><strong>Products:</strong> Full Create, Read, Update, Delete (CRUD) for watches and fragrances with stock toggles.</li>
+                    <li className="mb-1"><strong>Brands &amp; Categories:</strong> Add, edit, and filter products across watch and fragrance collections.</li>
+                    <li className="mb-1"><strong>Reviews &amp; Messages:</strong> View or remove verified customer reviews and contact page inquiries.</li>
+                  </ul>
+                </div>
+
+                <div className="p-3 bg-white border rounded">
+                  <h6 className="fw-bold text-ocean mb-2">Quick Troubleshooting</h6>
+                  <ul className="small text-muted mb-0 ps-3">
+                    <li className="mb-1">If records do not appear, make sure MongoDB is running and the Express backend is active on port <code>5000</code>.</li>
+                    <li className="mb-1">Click <strong>Sync</strong> in the top bar anytime to reload fresh data from the database.</li>
+                    <li>Click <strong>Boutique</strong> in the top bar to preview live store changes.</li>
                   </ul>
                 </div>
               </div>

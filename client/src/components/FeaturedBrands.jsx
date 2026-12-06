@@ -177,9 +177,7 @@ function FeaturedBrands() {
       <h2>Featured Luxury Brands</h2>
       <p>Explore the world's finest watchmakers and fragrance houses.</p>
 
-      {/* ========================================================
-          1. LUXURY WATCH BRANDS SLIDER
-          ======================================================== */}
+      {/* 1. LUXURY WATCH BRANDS SLIDER */}
       <div className="brand-heading-row">
         <h3 className="brand-heading">Luxury Watch Brands</h3>
 
@@ -239,9 +237,7 @@ function FeaturedBrands() {
         </Link>
       </div>
 
-      {/* ========================================================
-          2. PREMIUM FRAGRANCE BRANDS SLIDER
-          ======================================================== */}
+      {/* 2. PREMIUM FRAGRANCE BRANDS SLIDER */}
       <div className="brand-heading-row">
         <h3 className="brand-heading">Premium Fragrance Brands</h3>
 

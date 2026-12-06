@@ -10,7 +10,7 @@ function Footer() {
 
         <div className="row">
 
-          {/* ================= BRAND ================= */}
+          {/* BRAND */}
 
           <div className="col-lg-4 col-md-6 mb-5">
 
@@ -29,7 +29,7 @@ function Footer() {
           </div>
 
 
-          {/* ================= SHOP ================= */}
+          {/* SHOP */}
 
           <div className="col-lg-2 col-md-6 mb-4">
 
@@ -66,7 +66,7 @@ function Footer() {
           </div>
 
 
-          {/* ================= COMPANY ================= */}
+          {/* COMPANY */}
 
           <div className="col-lg-2 col-md-6 mb-4">
 
@@ -103,7 +103,7 @@ function Footer() {
           </div>
 
 
-          {/* ================= CONTACT ================= */}
+          {/*  CONTACT */}
 
           <div className="col-lg-4 col-md-6 mb-4">
 
@@ -132,7 +132,7 @@ function Footer() {
         <hr />
 
 
-        {/* ================= FOOTER BOTTOM ================= */}
+        {/* FOOTER BOTTOM  */}
 
         <div className="footer-bottom">
 

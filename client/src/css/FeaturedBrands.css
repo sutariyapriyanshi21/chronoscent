@@ -5,9 +5,9 @@
     text-align: center;
 }
 
-/* ===========================
+/* 
    SECTION TITLE
-=========================== */
+ */
 .featured-brands h2 {
     font-size: clamp(32px, 4vw, 42px);
     margin-bottom: 20px;
@@ -26,9 +26,9 @@
     margin-right: auto;
 }
 
-/* ===========================
+/* 
    CATEGORY HEADING & SLIDER ROW
-=========================== */
+ */
 .brand-heading-row {
     display: flex;
     justify-content: space-between;
@@ -84,9 +84,9 @@
     color: var(--color-text-muted);
 }
 
-/* ===========================
+/* 
    SLIDER TRACK & CARDS
-=========================== */
+ */
 .brand-slider-track {
     display: flex;
     gap: 24px;
@@ -132,18 +132,18 @@
     transform: scale(1.05);
 }
 
-/* ===========================
+/* 
    LEGACY GRID (FALLBACK)
-=========================== */
+ */
 .brand-grid {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 30px;
 }
 
-/* ===========================
+/* 
    BRAND CARD
-=========================== */
+ */
 .brand-card {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -160,18 +160,18 @@
     transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 
-/* ===========================
+/* 
    CARD HOVER
-=========================== */
+ */
 .brand-card:hover {
     transform: translateY(-5px);
     border-color: var(--color-accent);
     box-shadow: 0 10px 30px rgba(15, 76, 129, 0.05);
 }
 
-/* ===========================
+/* 
    BRAND LOGO
-=========================== */
+ */
 .brand-logo {
     width: 140px;
     height: 140px;
@@ -195,9 +195,9 @@
     transform: scale(1.05);
 }
 
-/* ===========================
+/* 
    BRAND NAME & SUBTITLE
-=========================== */
+ */
 .brand-card h4 {
     font-size: 20px;
     margin-bottom: 8px;
@@ -217,9 +217,9 @@
     transition: 0.35s ease;
 }
 
-/* ===========================
+/* 
    BUTTON
-=========================== */
+ */
 .brands-button {
     display: flex;
     justify-content: center;
@@ -250,9 +250,9 @@
     color: var(--color-surface);
 }
 
-/* ===========================
+/* 
    RESPONSIVE
-=========================== */
+ */
 @media(max-width: 1200px) {
     .brand-grid { grid-template-columns: repeat(4, 1fr); }
     .brand-slider-track .brand-card { flex: 0 0 calc((100% - 72px) / 4); }
@@ -274,4 +274,4 @@
     .brand-grid { grid-template-columns: 1fr; }
     .brand-slider-track .brand-card { flex: 0 0 85%; }
     .brand-card { min-height: 240px; }
-}
+}

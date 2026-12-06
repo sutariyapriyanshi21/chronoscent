@@ -1,6 +1,4 @@
-/* =========================================
-   WATCH CATALOG
-========================================= */
+/* WATCH CATALOG */
 
 .watch-catalog {
     background-color: var(--color-bg);
@@ -9,9 +7,7 @@
 }
 
 
-/* =========================================
-   WATCH CARD (Minimalist)
-========================================= */
+/* WATCH CARD (Minimalist) */
 
 .watch-card {
     background: transparent;
@@ -70,9 +66,7 @@
     background: #e0e0e0;
 }
 
-/* =========================================
-   PRODUCT INFORMATION (Minimalist)
-========================================= */
+/* PRODUCT INFORMATION (Minimalist) */
 
 .watch-card-body {
     padding: 0 4px;

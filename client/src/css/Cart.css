@@ -1,6 +1,6 @@
-/* =========================================
+/* 
    CART PAGE STYLES
-========================================= */
+ */
 
 .cart-page {
   min-height: 80vh;
@@ -15,9 +15,9 @@
   margin-bottom: 30px;
 }
 
-/* =========================================
+/* 
    CART ITEMS
-========================================= */
+ */
 
 .cart-item {
   background: var(--color-bg);
@@ -110,9 +110,9 @@
   opacity: 0.7;
 }
 
-/* =========================================
+/* 
    CART SUMMARY (RIGHT SIDE)
-========================================= */
+ */
 
 .cart-summary {
   background: var(--color-bg);
@@ -167,9 +167,9 @@
   background-color: var(--color-primary-light);
 }
 
-/* =========================================
+/* 
    MOBILE
-========================================= */
+ */
 @media (max-width: 767.98px) {
   .cart-item {
     flex-direction: column;

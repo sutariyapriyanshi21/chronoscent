@@ -15,7 +15,7 @@ function WatchSearch({
 
         <div className="row g-3 align-items-center">
 
-          {/* ================= SEARCH ================= */}
+          {/* SEARCH */}
 
           <div className="col-lg-8 col-md-7 col-12">
 
@@ -40,7 +40,7 @@ function WatchSearch({
           </div>
 
 
-          {/* ================= SORT ================= */}
+          {/* SORT */}
 
           <div className="col-lg-4 col-md-5 col-12">
 

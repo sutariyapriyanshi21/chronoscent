@@ -88,11 +88,11 @@ function Navbar() {
     <nav className="navbar main-navbar">
       <div className="container">
 
-        {/* ================= NAVBAR ROW ================= */}
+        {/* NAVBAR ROW */}
 
         <div className="d-flex align-items-center justify-content-between w-100">
 
-          {/* ================= LOGO ================= */}
+          {/* LOGO */}
 
           <Link
             to="/"
@@ -109,7 +109,7 @@ function Navbar() {
           </Link>
 
 
-          {/* ================= DESKTOP MENU ================= */}
+          {/* DESKTOP MENU */}
 
           <div className="desktop-menu d-none d-md-flex align-items-center">
 
@@ -165,7 +165,7 @@ function Navbar() {
           </div>
 
 
-          {/* ================= DESKTOP ICONS ================= */}
+          {/*  DESKTOP ICONS */}
 
           <div className="nav-icons desktop-icons d-none d-md-flex">
 
@@ -329,7 +329,7 @@ function Navbar() {
           </div>
 
 
-          {/* ================= MOBILE MENU BUTTON ================= */}
+          {/* MOBILE MENU BUTTON */}
 
           <button
             type="button"
@@ -344,7 +344,7 @@ function Navbar() {
         </div>
 
 
-        {/* ================= MOBILE MENU ================= */}
+        {/* MOBILE MENU */}
 
         {menuOpen && (
           <div className="mobile-menu d-md-none">
