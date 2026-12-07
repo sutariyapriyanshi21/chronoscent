@@ -40,7 +40,7 @@ function WhyChooseUs() {
 
                     <h2>Why Choose ChronoScent Elite</h2>
 
-                    <p className="text-center w-100">
+                    <p className="mx-auto">
                         Luxury shopping with trust, elegance and premium service.
                     </p>
 
